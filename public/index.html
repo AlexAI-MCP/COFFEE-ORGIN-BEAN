@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAI ON EARTH - Premium Coffee Paradise</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined|Material+Icons" rel="stylesheet">
+
+    <style>
+        /* ========== CSS Variables ========== */
+        :root {
+            --deep-espresso: #1A0F0A;
+            --roasted-bean: #3D2B1F;
+            --champagne-gold: #D4AF37;
+            --pure-white: #FFFFFF;
+            --surface-dark: #2A1D15;
+            --text-muted: #9CA3AF;
+        }
+
+        /* ========== Reset & Base Styles ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(180deg, var(--deep-espresso) 0%, var(--roasted-bean) 100%);
+            color: var(--pure-white);
+            overflow-x: hidden;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* ========== Hero Section ========== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.5rem;
+            overflow: hidden;
+            background: radial-gradient(circle at 50% 50%, rgba(61, 43, 31, 0.4) 0%, var(--deep-espresso) 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><filter id="noise"><feTurbulence baseFrequency="0.9" numOctaves="4"/></filter></defs><rect width="100" height="100" filter="url(%23noise)" opacity="0.05"/></svg>');
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 600px;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            color: var(--pure-white);
+            text-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--champagne-gold);
+            font-style: italic;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .coffee-splash {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            margin: 2rem auto;
+            animation: floatSplash 4s ease-in-out infinite;
+        }
+
+        .coffee-cup {
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 30%, rgba(255, 255, 255, 0.6) 70%);
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(212, 175, 55, 0.3);
+        }
+
+        .coffee-cup::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60%;
+            height: 60%;
+            background: var(--roasted-bean);
+            border-radius: 50%;
+            box-shadow: inset 0 -10px 30px rgba(26, 15, 10, 0.8);
+        }
+
+        .floating-beans {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+
+        .bean {
+            position: absolute;
+            width: 40px;
+            height: 50px;
+            background: linear-gradient(135deg, #5D4037 0%, var(--roasted-bean) 100%);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            animation: floatBean 6s ease-in-out infinite;
+        }
+
+        .bean::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 2px;
+            height: 70%;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 2px;
+        }
+
+        .bean-1 { top: -30px; left: 20%; animation-delay: 0s; }
+        .bean-2 { top: 10%; right: -20px; animation-delay: 1s; }
+        .bean-3 { bottom: 10%; left: -30px; animation-delay: 2s; }
+        .bean-4 { bottom: -20px; right: 15%; animation-delay: 0.5s; }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2.5rem;
+            background: transparent;
+            border: 2px solid var(--champagne-gold);
+            color: var(--champagne-gold);
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .cta-button:hover {
+            background: var(--champagne-gold);
+            color: var(--deep-espresso);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+        }
+
+        /* ========== Interactive Map Section ========== */
+        .map-section {
+            padding: 4rem 1.5rem;
+            position: relative;
+            background: linear-gradient(180deg, var(--deep-espresso) 0%, var(--surface-dark) 100%);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: var(--pure-white);
+            letter-spacing: 0.05em;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            font-size: 0.95rem;
+        }
+
+        .map-container {
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto;
+            height: 400px;
+            background: url('data:image/svg+xml,<svg viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg"><path d="M150,150 L850,150 L850,350 L150,350 Z" fill="%233D2B1F" opacity="0.3"/></svg>') center/contain no-repeat;
+        }
+
+        .world-map {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            background-image: url('https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg');
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+            filter: brightness(0.4) sepia(1) hue-rotate(15deg) saturate(3);
+        }
+
+        .marker {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            transform: translate(-50%, -50%);
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .marker-dot {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 12px;
+            height: 12px;
+            background: var(--champagne-gold);
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.8);
+        }
+
+        .marker-pulse {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 12px;
+            height: 12px;
+            background: var(--champagne-gold);
+            border-radius: 50%;
+            animation: pulse 2s ease-out infinite;
+        }
+
+        .marker-label {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            margin-top: 8px;
+            padding: 0.5rem 1rem;
+            background: rgba(42, 29, 21, 0.95);
+            border: 1px solid var(--champagne-gold);
+            border-radius: 8px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .marker:hover .marker-label {
+            opacity: 1;
+        }
+
+        .marker-name {
+            font-weight: 600;
+            color: var(--champagne-gold);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .marker-flavor {
+            color: var(--text-muted);
+            font-size: 0.7rem;
+        }
+
+        /* Map marker positions */
+        .marker-ethiopia { top: 52%; left: 55%; }
+        .marker-brazil { top: 65%; left: 32%; }
+        .marker-colombia { top: 55%; left: 28%; }
+        .marker-indonesia { top: 62%; right: 15%; }
+
+        /* ========== Blending Section ========== */
+        .blending-section {
+            padding: 4rem 1.5rem;
+            background: var(--deep-espresso);
+        }
+
+        .flavor-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .flavor-card {
+            background: rgba(42, 29, 21, 0.6);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 16px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .flavor-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--champagne-gold);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+        }
+
+        .flavor-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .flavor-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--champagne-gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .flavor-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* ========== Story Section ========== */
+        .story-section {
+            padding: 4rem 1.5rem;
+            background: linear-gradient(180deg, var(--deep-espresso) 0%, var(--roasted-bean) 100%);
+        }
+
+        .story-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .story-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+            opacity: 0.7;
+        }
+
+        .story-text {
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        /* ========== Blog Section ========== */
+        .blog-section {
+            padding: 4rem 1.5rem;
+            background: var(--surface-dark);
+        }
+
+        .blog-grid {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .blog-card {
+            background: rgba(26, 15, 10, 0.6);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            gap: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .blog-card:hover {
+            border-color: var(--champagne-gold);
+            transform: translateX(5px);
+        }
+
+        .blog-image {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .blog-content {
+            padding: 1rem 1rem 1rem 0;
+            flex: 1;
+        }
+
+        .blog-title {
+            font-size: 1.1rem;
+            color: var(--pure-white);
+            margin-bottom: 0.5rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .blog-excerpt {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* ========== Footer ========== */
+        .footer {
+            background: var(--roasted-bean);
+            padding: 3rem 1.5rem 2rem;
+            text-align: center;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid var(--champagne-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--champagne-gold);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .social-icon:hover {
+            background: var(--champagne-gold);
+            color: var(--deep-espresso);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* ========== Animations ========== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes floatSplash {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+
+        @keyframes floatBean {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(180deg); }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(3);
+                opacity: 0;
+            }
+        }
+
+        /* ========== Responsive Design ========== */
+        @media (max-width: 640px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .coffee-splash {
+                width: 220px;
+                height: 220px;
+            }
+
+            .bean {
+                width: 30px;
+                height: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">RAI ON EARTH</h1>
+            <p class="hero-subtitle">Where Heaven Meets Your Cup</p>
+
+            <div class="coffee-splash">
+                <div class="coffee-cup"></div>
+                <div class="floating-beans">
+                    <div class="bean bean-1"></div>
+                    <div class="bean bean-2"></div>
+                    <div class="bean bean-3"></div>
+                    <div class="bean bean-4"></div>
+                </div>
+            </div>
+
+            <button class="cta-button" onclick="document.getElementById('origins').scrollIntoView({behavior: 'smooth'})">
+                Explore More
+                <span class="material-icons">expand_more</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Interactive Origin Map -->
+    <section class="map-section" id="origins">
+        <h2 class="section-title">WHERE OUR COFFEE BORN</h2>
+        <p class="section-subtitle">Journey through the world's finest coffee regions</p>
+
+        <div class="map-container">
+            <div class="world-map"></div>
+
+            <div class="marker marker-ethiopia">
+                <div class="marker-pulse"></div>
+                <div class="marker-dot"></div>
+                <div class="marker-label">
+                    <div class="marker-name">Ethiopia</div>
+                    <div class="marker-flavor">Floral & Citrus</div>
+                </div>
+            </div>
+
+            <div class="marker marker-brazil">
+                <div class="marker-pulse" style="animation-delay: 0.5s;"></div>
+                <div class="marker-dot"></div>
+                <div class="marker-label">
+                    <div class="marker-name">Brazil</div>
+                    <div class="marker-flavor">Nutty & Sweet</div>
+                </div>
+            </div>
+
+            <div class="marker marker-colombia">
+                <div class="marker-pulse" style="animation-delay: 1s;"></div>
+                <div class="marker-dot"></div>
+                <div class="marker-label">
+                    <div class="marker-name">Colombia</div>
+                    <div class="marker-flavor">Rich & Fruity</div>
+                </div>
+            </div>
+
+            <div class="marker marker-indonesia">
+                <div class="marker-pulse" style="animation-delay: 1.5s;"></div>
+                <div class="marker-dot"></div>
+                <div class="marker-label">
+                    <div class="marker-name">Indonesia</div>
+                    <div class="marker-flavor">Earthy & Spicy</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blending Section -->
+    <section class="blending-section" id="blending">
+        <h2 class="section-title">THE ART OF BLENDING</h2>
+        <p class="section-subtitle">Master crafted flavor profiles for the perfect cup</p>
+
+        <div class="flavor-grid">
+            <div class="flavor-card">
+                <div class="flavor-icon">🍊</div>
+                <h3 class="flavor-name">Fruity</h3>
+                <p class="flavor-desc">Bright citrus notes with berry undertones</p>
+            </div>
+
+            <div class="flavor-card">
+                <div class="flavor-icon">🌰</div>
+                <h3 class="flavor-name">Nutty</h3>
+                <p class="flavor-desc">Rich hazelnut and almond essence</p>
+            </div>
+
+            <div class="flavor-card">
+                <div class="flavor-icon">🍫</div>
+                <h3 class="flavor-name">Chocolate</h3>
+                <p class="flavor-desc">Deep cocoa with caramel sweetness</p>
+            </div>
+
+            <div class="flavor-card">
+                <div class="flavor-icon">🌶️</div>
+                <h3 class="flavor-name">Spicy</h3>
+                <p class="flavor-desc">Warm cinnamon and clove hints</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="story-section" id="story">
+        <div class="story-content">
+            <h2 class="section-title">About Us</h2>
+            <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=800&q=80" alt="Coffee Plantation" class="story-image">
+            <p class="story-text">
+                Since 1952, we've been on a relentless pursuit of perfection. From the misty highlands of Ethiopia to the volcanic soils of Indonesia, we source only the rarest, most exceptional beans. Each cup tells a story of tradition, craftsmanship, and an unwavering commitment to excellence.
+            </p>
+            <p class="story-text">
+                Our master roasters blend ancient techniques with modern precision, unlocking flavors that transcend the ordinary. This isn't just coffee—it's an experience, a moment of paradise in every sip.
+            </p>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section class="blog-section" id="facts">
+        <h2 class="section-title">INTERESTING FACTS</h2>
+        <p class="section-subtitle">Discover the world of specialty coffee</p>
+
+        <div class="blog-grid">
+            <div class="blog-card">
+                <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=300&q=80" alt="Coffee Brewing" class="blog-image">
+                <div class="blog-content">
+                    <h3 class="blog-title">The Science of Perfect Extraction</h3>
+                    <p class="blog-excerpt">Temperature, pressure, and time—the holy trinity of coffee brewing that transforms beans into liquid gold.</p>
+                </div>
+            </div>
+
+            <div class="blog-card">
+                <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=300&q=80" alt="Coffee Varieties" class="blog-image">
+                <div class="blog-content">
+                    <h3 class="blog-title">Rare Coffee Varieties Explained</h3>
+                    <p class="blog-excerpt">From Geisha to Bourbon, explore the genetic diversity that makes specialty coffee extraordinary.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="social-icons">
+            <div class="social-icon">
+                <span class="material-icons-outlined">facebook</span>
+            </div>
+            <div class="social-icon">
+                <span class="material-icons-outlined">photo_camera</span>
+            </div>
+            <div class="social-icon">
+                <span class="material-icons-outlined">play_circle</span>
+            </div>
+            <div class="social-icon">
+                <span class="material-icons-outlined">alternate_email</span>
+            </div>
+        </div>
+        <p class="copyright">© 2025 RAI ON EARTH. Crafted with passion for coffee lovers worldwide.</p>
+    </footer>
+
+    <script src="coffee-data.js"></script>
+</body>
+</html>
