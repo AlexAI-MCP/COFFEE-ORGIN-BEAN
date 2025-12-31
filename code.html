@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Paradise Coffee - Global Origin Map</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&amp;family=Lato:wght@300;400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined|Material+Icons" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#D4AF37", // Champagne Gold
+              secondary: "#3D2B1F", // Roasted Bean Brown
+              "background-light": "#F5EFEB", // Light cream for light mode fallback (though this design is heavily dark)
+              "background-dark": "#1A0F0A", // Deep Espresso
+              "surface-dark": "#2A1D15",
+            },
+            fontFamily: {
+              serif: ["'Playfair Display'", "serif"],
+              sans: ["'Lato'", "sans-serif"],
+            },
+            backgroundImage: {
+               'parchment': "url('https://www.transparenttextures.com/patterns/aged-paper.png')",
+            },
+            boxShadow: {
+                'gold': '0 4px 20px rgba(212, 175, 55, 0.3)',
+                'glow': '0 0 15px rgba(212, 175, 55, 0.6)',
+            }
+          },
+        },
+      };
+    </script>
+<style>.coffee-bean-map {mask-image: url(https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg);
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuBEsNpyT0jWIE9bpuU__7camb45xtXSjssxQhMqQFCLMwGe__LGCt3M0bDEPhZlSWG5FS5mpEw6ZV9EY-dNSLAmYTPgXidTZ0hg_IiB600Sid2_MXk37RzB87PwDx2izqTqmeh1GDvNRZAEi_mdj52DJeCst-zQTw99wSPcdxdCfZv1nUZBo8uLEOTS4Z6hsylYPnowALIvIU0WSuAxpJild8exPDrH-s1gHsBqLRoTtCArFTujnZoun0IoEPF7q-jzzMBdKHiG27Db);background-size: 300px
+    }
+.floating-bean {
+    animation: float 6s ease-in-out infinite
+    }
+.floating-bean-delayed {
+    animation: float 7s ease-in-out infinite 1s
+    }
+@keyframes float {
+    0% {
+        transform: translateY(0px) rotate(0deg);
+        } 50% {
+        transform: translateY(-15px) rotate(5deg);
+        } 100% {
+        transform: translateY(0px) rotate(0deg);
+        }
+    }
+.marker-pulse {
+    animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite
+    }
+@keyframes pulse-ring {
+    0% {
+        transform: scale(0.33);
+        opacity: 1;
+        } 80%, 100% {
+        transform: scale(2);
+        opacity: 0;
+        }
+    }</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-stone-800 dark:text-gray-100 min-h-screen font-sans selection:bg-primary selection:text-white transition-colors duration-300">
+<nav class="fixed top-0 w-full z-50 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md border-b border-primary/20">
+<div class="max-w-md mx-auto px-6 py-4 flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-icons text-primary">menu</span>
+</div>
+<div class="flex flex-col items-center">
+<div class="flex items-center gap-1">
+<span class="material-icons text-primary text-xl">emoji_food_beverage</span>
+<h1 class="font-serif font-bold text-lg tracking-widest text-primary">PARADISE</h1>
+</div>
+<span class="text-[0.6rem] uppercase tracking-[0.2em] text-stone-500 dark:text-stone-400">Gourmet Club</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-icons-outlined text-stone-600 dark:text-stone-300 text-xl">shopping_bag</span>
+</div>
+</div>
+</nav>
+<main class="max-w-md mx-auto relative overflow-hidden bg-background-light dark:bg-background-dark pt-20 pb-24 shadow-2xl">
+<div class="absolute inset-0 z-0 opacity-20 dark:opacity-40 pointer-events-none bg-parchment mix-blend-overlay"></div>
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-[100px] pointer-events-none"></div>
+<div class="absolute bottom-0 left-0 w-80 h-80 bg-secondary/50 rounded-full blur-[80px] pointer-events-none"></div>
+<section class="relative z-10 px-6 pt-8 pb-12 text-center">
+<div class="mb-2 flex justify-center">
+<div class="w-px h-12 bg-gradient-to-b from-transparent via-primary to-transparent"></div>
+</div>
+<h2 class="font-serif text-4xl md:text-5xl font-bold text-stone-900 dark:text-white mb-2 leading-tight">
+                Откуда Родом
+                <span class="block text-primary italic font-light text-3xl mt-1">Наш Кофе</span>
+</h2>
+<p class="text-stone-600 dark:text-stone-400 text-sm mt-4 max-w-xs mx-auto leading-relaxed">
+                Discover the origins of our exclusive blends, sourced from the finest high-altitude plantations around the globe.
+            </p>
+</section>
+<section class="relative z-10 w-full h-[450px] mb-12 overflow-visible">
+<img alt="Floating Coffee Bean" class="absolute -top-10 -left-6 w-24 h-24 object-contain opacity-80 floating-bean blur-[1px] rotate-12 z-20 mix-blend-hard-light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5azKLzPbRMtcNGNRhHAWMvYLJwNWJp9PoNTLEN58kXeaEFMGzKw4vJV6aqYhW39F6JYFbuaBWPQVMtWSpttzVw85D1mWtYilGzlX2Wsqs4GPijp5UBuh2UR0C6orlPPPfaaOr86XLzzIm-j--aACeVrWM4UkXcHmV96RZ8iN4fbMzk1dLbivKUs9GHtg9ZuZsyqucNKQxejUwrTgG9s_bAgjdo380ubJjy8Z6wTJNSeU5ZY4ZQ9Ril-8i7xhybFGROcll3mdDlfzv"/>
+<img alt="Floating Coffee Bean Small" class="absolute top-1/2 -right-4 w-16 h-16 object-contain opacity-60 floating-bean-delayed blur-[2px] -rotate-45 z-20 mix-blend-overlay" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGE38EU61T1UNKYDQZFknmg0WH9qbblZwS7Iq0DOie3SmfrQmd9CN91kjnUvqa8GP8O_0lYkF6fHYTusjEnS8XK6EUhfW1w1XSsq0waUQiBTMfRZXE_FEOq0ZSCJ2qN-asdLAXYzx_c9-yQZThIZ1nibzwglwzf9UbZ2t28FzGDlsl7vIVqqKrDLp7oBbPtOrtfZTDrbOI_HhX-y5fosYfLCUxRn81t3HG1vUNqQmXF3kGJbeQSVumQTyo_06XDN83zqPeiQbNYCLS"/>
+<div class="relative w-full h-full flex items-center justify-center">
+<div class="absolute inset-0 flex items-center justify-center opacity-30 dark:opacity-20 scale-125">
+<img alt="World Map Silhouette" class="w-[120%] h-auto invert dark:invert-0 opacity-20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7pZLiNxLlS-sCwQzsFaHiEB0UkretwH_ZJK49GQnxEYTda9tLoqMuSk6R2WXZ6YWM_CVMQOTjAwtYpWAPUo0TY3Rgt3zMwky2HqDxi9l248jR6dt4nrKVeO9mVMDX4jGD1crHXI3eFycl5UtfrWbcs7UP5dVGTFrklVWXuC8vJuySOTtF_9wsT_eymNutTVXzDm974T-Lp45r7xUNY-nV_asaBz5wv5l4RVguax6XC92Uvvtc4uqo1DQQiNDah1nbIbb2JmqVLEru"/>
+</div>
+<div class="relative w-[340px] h-[200px]">
+<img alt="Coffee Bean Texture Map" class="w-full h-full object-cover opacity-90 rounded-xl shadow-2xl mask-image-map" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVWSBw6ui8f0dhRfZixKa68T_BgSsB4oy_C632vNSvRcblsR7COShgtHF_61ssTBOxqEmKQpnWlyd_MnAjTvz2mf8jlehc_PXMCigZ4hLMXbwgzE6A8Vm1Pd5wUYjSUzr7DYTnyTO1qrP2MBI0atzMNVY3wYgKGfkugB4cfOtxdJJT6WETStW1oJ1qQC-Gomynirdlc7yLAhQ2omXypvk1Lj2FDfQdlSZI-S3wQSbDZlWsydBMqw7KogtPOFKR25cN94-vJOAKpTnz" style="mask-image: url('https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg'); mask-size: contain; mask-repeat: no-repeat; mask-position: center; -webkit-mask-image: url('https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg'); -webkit-mask-size: contain; -webkit-mask-repeat: no-repeat; -webkit-mask-position: center;"/>
+<div class="absolute top-[65%] left-[32%] group">
+<button class="relative w-8 h-8 flex items-center justify-center z-30 focus:outline-none">
+<span class="absolute inset-0 bg-primary rounded-full opacity-30 marker-pulse"></span>
+<div class="w-6 h-6 bg-surface-dark border border-primary rounded-full flex items-center justify-center shadow-gold transition-transform transform group-hover:scale-110">
+<span class="material-icons text-primary text-[14px]">add</span>
+</div>
+</button>
+<div class="absolute top-10 left-1/2 -translate-x-1/2 w-24 bg-surface-dark/95 backdrop-blur border border-primary/30 p-2 rounded shadow-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none z-40 text-center">
+<p class="text-[10px] text-primary font-bold uppercase tracking-wider">Brazil</p>
+<p class="text-[8px] text-stone-400">Nutty &amp; Sweet</p>
+</div>
+</div>
+<div class="absolute top-[55%] left-[28%] group">
+<button class="relative w-8 h-8 flex items-center justify-center z-30 focus:outline-none">
+<span class="absolute inset-0 bg-primary rounded-full opacity-30 marker-pulse" style="animation-delay: 0.5s"></span>
+<div class="w-6 h-6 bg-surface-dark border border-primary rounded-full flex items-center justify-center shadow-gold transition-transform transform group-hover:scale-110">
+<span class="material-icons text-primary text-[14px]">add</span>
+</div>
+</button>
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 w-24 bg-surface-dark/95 backdrop-blur border border-primary/30 p-2 rounded shadow-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none z-40 text-center">
+<p class="text-[10px] text-primary font-bold uppercase tracking-wider">Colombia</p>
+<p class="text-[8px] text-stone-400">Rich &amp; Fruity</p>
+</div>
+</div>
+<div class="absolute top-[52%] left-[55%] group">
+<button class="relative w-8 h-8 flex items-center justify-center z-30 focus:outline-none">
+<span class="absolute inset-0 bg-primary rounded-full opacity-30 marker-pulse" style="animation-delay: 1s"></span>
+<div class="w-6 h-6 bg-surface-dark border border-primary rounded-full flex items-center justify-center shadow-gold transition-transform transform group-hover:scale-110">
+<span class="material-icons text-primary text-[14px]">add</span>
+</div>
+</button>
+<div class="absolute top-10 left-1/2 -translate-x-1/2 w-24 bg-surface-dark/95 backdrop-blur border border-primary/30 p-2 rounded shadow-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none z-40 text-center">
+<p class="text-[10px] text-primary font-bold uppercase tracking-wider">Ethiopia</p>
+<p class="text-[8px] text-stone-400">Floral &amp; Citrus</p>
+</div>
+</div>
+<div class="absolute top-[62%] right-[15%] group">
+<button class="relative w-8 h-8 flex items-center justify-center z-30 focus:outline-none">
+<span class="absolute inset-0 bg-primary rounded-full opacity-30 marker-pulse" style="animation-delay: 1.5s"></span>
+<div class="w-6 h-6 bg-surface-dark border border-primary rounded-full flex items-center justify-center shadow-gold transition-transform transform group-hover:scale-110">
+<span class="material-icons text-primary text-[14px]">add</span>
+</div>
+</button>
+<div class="absolute top-10 right-0 w-24 bg-surface-dark/95 backdrop-blur border border-primary/30 p-2 rounded shadow-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none z-40 text-center">
+<p class="text-[10px] text-primary font-bold uppercase tracking-wider">Indonesia</p>
+<p class="text-[8px] text-stone-400">Earthy &amp; Spicy</p>
+</div>
+</div>
+</div>
+</div>
+<div class="absolute bottom-4 left-0 right-0 flex justify-center z-20">
+<button class="bg-gradient-to-r from-[#2A1D15] to-[#3D2B1F] text-primary border border-primary/40 px-8 py-3 rounded-full font-serif text-sm tracking-widest uppercase shadow-lg hover:shadow-gold transition-all duration-300 flex items-center gap-2 group">
+                    Explore Origins
+                    <span class="material-icons text-sm group-hover:translate-x-1 transition-transform">east</span>
+</button>
+</div>
+</section>
+<section class="relative z-10 px-6 mt-8">
+<div class="flex justify-between items-end mb-6">
+<h3 class="font-serif text-2xl text-stone-800 dark:text-white">Bestsellers</h3>
+<a class="text-xs text-primary underline underline-offset-4 mb-1" href="#">View All</a>
+</div>
+<div class="relative w-full bg-white dark:bg-surface-dark rounded-2xl shadow-xl border border-stone-200 dark:border-stone-800 overflow-visible p-6 flex flex-col items-center text-center group">
+<div class="absolute -top-12 left-1/2 -translate-x-1/2 w-32 h-40 z-20 transition-transform duration-500 group-hover:-translate-y-2">
+<img alt="Guatemala Classic Coffee Pack" class="w-full h-full object-contain drop-shadow-2xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXobYJwi40NLgQRzpJtuFdnr683Hr4hz1Qjp7MyUIAPe39lp6nZH0ter185p07MBs8-lKdWMkpTUWRL4crPXdTqvlGLE6M7iIULxbROIoKQSW4U70K97vXwrZ7oFFpm6Chv-2t-lklR0jdMtA0xSbhaUiWUXxVG3HbXc_RveA0gdau8KyLWMkXsIaoi7gRWz5z7_EeSzrDZ9UwnXXJZg0yZOZMPUrHMxJfyRwepzABspo0Cvg7xGbPDeoPTMSsbh7ldpniiEHol7UY"/>
+</div>
+<div class="absolute top-8 left-1/2 -translate-x-1/2 w-32 h-32 bg-primary/20 rounded-full blur-xl"></div>
+<div class="mt-28 w-full">
+<div class="flex justify-center gap-1 mb-2">
+<span class="material-icons text-[12px] text-primary">star</span>
+<span class="material-icons text-[12px] text-primary">star</span>
+<span class="material-icons text-[12px] text-primary">star</span>
+<span class="material-icons text-[12px] text-primary">star</span>
+<span class="material-icons text-[12px] text-primary">star_half</span>
+</div>
+<h4 class="font-serif text-xl font-bold text-stone-900 dark:text-white">Guatemala Classic</h4>
+<p class="text-xs text-stone-500 uppercase tracking-wider mt-1 mb-4">Single Origin • Medium Roast</p>
+<div class="flex items-center justify-between mt-4 border-t border-stone-100 dark:border-stone-700 pt-4 w-full">
+<div class="text-left">
+<p class="text-[10px] text-stone-400">Price</p>
+<p class="text-lg font-bold text-primary">$24.00</p>
+</div>
+<button class="bg-primary text-secondary w-10 h-10 rounded-full flex items-center justify-center hover:bg-white hover:text-primary transition-colors shadow-lg">
+<span class="material-icons">add</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<section class="relative z-10 px-6 mt-16 pb-12">
+<div class="relative overflow-hidden rounded-2xl bg-stone-900 h-64 shadow-2xl">
+<img alt="Barista Pouring Coffee" class="absolute inset-0 w-full h-full object-cover opacity-60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJjf5OAI4FJCZiEGOs_4GqmJ4k0acxHNj-dqQ9LO4Iv6SvCOY9ELiynV1PXbBuw5qRALmHE6_RAT0G8FCI0kMbCdmgbWc43W0dsp6qSitp2FSKlA_Ig2WG9-VgigyOzcjVXShqyWE2buwnQhJ3yekP08id1RAs372aHFg-1zh8jIjJ2zyhAr5Yu1ZK44jwddQOjJE_u5h84z-UzbnvgCsXKoF8OYS3X7svfyBJi_9uQ7l_9k7vIHWZ_uh8N_PIxEaVXJImV2VXSj9o"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-6 w-full">
+<span class="inline-block px-2 py-1 bg-primary/20 text-primary text-[10px] uppercase font-bold tracking-widest rounded mb-2 border border-primary/30">Editorial</span>
+<h3 class="font-serif text-2xl text-white mb-2 leading-tight">The Art of the Perfect Brew</h3>
+<p class="text-stone-300 text-xs line-clamp-2 mb-4">Learn how temperature, grind size, and timing come together to create the ultimate cup.</p>
+<a class="inline-flex items-center text-primary text-xs font-bold uppercase tracking-wider hover:text-white transition-colors" href="#">
+                        Read Article <span class="material-icons text-sm ml-1">arrow_forward</span>
+</a>
+</div>
+</div>
+</section>
+<div class="fixed bottom-0 left-0 w-full z-50 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-xl border-t border-stone-200 dark:border-stone-800 pb-safe">
+<div class="max-w-md mx-auto flex justify-around items-center py-3">
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-icons">home</span>
+<span class="text-[9px] font-medium">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-stone-400 hover:text-primary transition-colors">
+<span class="material-icons-outlined">public</span>
+<span class="text-[9px] font-medium">Origins</span>
+</button>
+<button class="relative -top-6 bg-primary text-secondary p-4 rounded-full shadow-gold border-4 border-background-light dark:border-background-dark">
+<span class="material-icons">qr_code_scanner</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-stone-400 hover:text-primary transition-colors">
+<span class="material-icons-outlined">favorite_border</span>
+<span class="text-[9px] font-medium">Favorites</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-stone-400 hover:text-primary transition-colors">
+<span class="material-icons-outlined">person_outline</span>
+<span class="text-[9px] font-medium">Profile</span>
+</button>
+</div>
+</div>
+</main>
+<script>
+        // Simple fallback to enable dark mode by default for this preview if system preference isn't set
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        } else {
+            // Forcing dark mode for the 'dark aesthetic' requested, remove this else block to respect system pref entirely
+            document.documentElement.classList.add('dark');
+        }
+    </script>
+
+</body></html>
